@@ -39,21 +39,29 @@ It parses Cisco IOS diagnostic output (`show running-config`, `show ip interface
 
 ## Screenshots
 
-| Cisco Packet Tracer Topology | Fault Highlighted (`70%`, `1` Open) |
-|---|---|
-| ![Packet Tracer Topology](docs/screenshots/00_packet_tracer_topology.png) | ![Topology Alert](docs/screenshots/01_topology_alert.png) |
+### Cisco Packet Tracer Topology
+![Packet Tracer Topology](docs/screenshots/00_packet_tracer_topology.png)
 
-| Fault Scenarios (14 Fixtures) | Config Analyzer (`70%`, Deduplicated) |
-|---|---|
-| ![Fault Scenarios](docs/screenshots/02_fault_scenarios.png) | ![Config Analyzer](docs/screenshots/03_config_analyzer.png) |
+### Fault Highlighted (`70%`, `1` Open)
+![Topology Alert](docs/screenshots/01_topology_alert.png)
 
-| Open Incident & Remediation CLI | Syslog & Subnet Plan |
-|---|---|
-| ![Incidents and Fixes](docs/screenshots/04_incidents_and_fixes.png) | ![Syslog and Subnets](docs/screenshots/05_syslog_and_subnets.png) |
+### Fault Scenarios (14 Fixtures)
+![Fault Scenarios](docs/screenshots/02_fault_scenarios.png)
 
-| Recovered Topology (`100%`) | Resolved Incidents History |
-|---|---|
-| ![Topology Resolved](docs/screenshots/06_topology_resolved.png) | ![Incidents Resolved](docs/screenshots/07_incidents_resolved.png) |
+### Config Analyzer (`70%`, Deduplicated)
+![Config Analyzer](docs/screenshots/03_config_analyzer.png)
+
+### Open Incident & Remediation CLI
+![Incidents and Fixes](docs/screenshots/04_incidents_and_fixes.png)
+
+### Syslog & Subnet Plan
+![Syslog and Subnets](docs/screenshots/05_syslog_and_subnets.png)
+
+### Recovered Topology (`100%`)
+![Topology Resolved](docs/screenshots/06_topology_resolved.png)
+
+### Resolved Incidents History
+![Incidents Resolved](docs/screenshots/07_incidents_resolved.png)
 
 ---
 
