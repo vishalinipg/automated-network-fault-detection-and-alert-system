@@ -1,0 +1,14 @@
+VLAN_ID,Segment,Floor_Zone,IPv4_Subnet,Subnet_Mask,Default_Gateway,Reserved_Range,DHCP_Pool,IPv6_Prefix,Host_Capacity,Security_Policy
+10,FINANCE,HQ Floor 1,10.10.10.0/24,255.255.255.0,10.10.10.1,10.10.10.1-10.10.10.9,FINANCE_POOL,2001:db8:10::/64,254,Isolated from Students and Guest; Port Security enabled
+20,FACULTY_WIFI,HQ Floors 1-3,10.10.20.0/24,255.255.255.0,10.10.20.1,10.10.20.1-10.10.20.9,FACULTY_POOL,2001:db8:20::/64,254,WPA2-PSK SSID concept; access to servers and Internet
+30,STUDENT_WIFI,HQ Floors 2-4,10.10.30.0/24,255.255.255.0,10.10.30.1,10.10.30.1-10.10.30.9,STUDENT_POOL,2001:db8:30::/64,254,ACL ISOLATE_STUDENTS blocks Finance; Port Security enabled
+40,IOT_CCTV,Campus Wide,10.10.40.0/24,255.255.255.0,10.10.40.1,10.10.40.1-10.10.40.9,IOT_POOL,2001:db8:40::/64,254,Smart Parking / CCTV / Attendance / Sensors
+50,SERVERS,Data Center,10.10.50.0/24,255.255.255.0,10.10.50.1,Static Only,None,2001:db8:50::/64,254,"Payroll (10.10.50.10), Services-Srv (10.10.50.20)"
+60,GUEST_WIFI,Lobby / Atrium,10.10.60.0/24,255.255.255.0,10.10.60.1,10.10.60.1-10.10.60.9,GUEST_POOL,2001:db8:60::/64,254,ACL ISOLATE_GUEST blocks all internal subnets
+99,MANAGEMENT,NOC / IT,10.10.99.0/24,255.255.255.0,10.10.99.1,Static Only,None,2001:db8:99::/64,254,SSH v2 and SNMP management only
+-,TRANSIT_DC,HQ Core to DC,10.10.0.0/30,255.255.255.252,-,-,-,2001:db8:0:1::/64,2,OSPF Area 0 point-to-point
+-,TRANSIT_EDGE,HQ Core to Edge,10.10.0.4/30,255.255.255.252,-,-,-,2001:db8:0:2::/64,2,OSPF Area 0 point-to-point
+-,WAN_BRANCH,HQ to Branch,10.20.0.0/30,255.255.255.252,-,-,-,2001:db8:20:0::/64,2,PPP + CHAP + OSPF Area 0
+-,BRANCH_LAN,Branch Campus,192.168.100.0/24,255.255.255.0,192.168.100.1,Static/Reserved,Branch,2001:db8:100::/64,254,OSPF Area 0 + NAT via HQ-Edge-R3
+-,ISP_UPLINK,External Edge,203.0.113.0/30,255.255.255.252,203.0.113.1,Static Only,None,2001:db8:203::/64,2,NAT/PAT Overload Public Link
+-,EXTERNAL_WEB,Internet Test,8.8.8.0/24,255.255.255.0,8.8.8.1,Static Only,None,2001:db8:8::/64,254,Internet-Web-Srv (8.8.8.8)
