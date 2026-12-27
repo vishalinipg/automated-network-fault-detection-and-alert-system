@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Automated Network Fault Detection and Alert System</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%230284c7'/%3E%3Cpath d='M9 16h3l2.5-6 3 12 2.5-6H23' fill='none' stroke='%23ffffff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-dot" id="status-dot"></div>
+      <div>
+        <h1>Automated Network Fault Detection and Alert System</h1>
+        <p class="subtitle">Cisco Packet Tracer Automated Monitoring, Diagnostics &amp; Remediation</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <span class="pill" id="syslog-pill">Syslog UDP: Checking...</span>
+      <button class="btn btn-secondary" id="refresh-btn">Refresh</button>
+      <button class="btn btn-primary" id="resolve-all-btn">Resolve All Open</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="app-shell">
+      <!-- Persistent Left KPI Sidebar (visible on every page) -->
+      <aside class="kpi-sidebar">
+        <div class="sidebar-heading">Overview</div>
+        <div class="kpi-panel">
+          <div class="kpi-card">
+            <div class="kpi-label-row">
+              <svg class="kpi-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+              <span class="kpi-label">Network Health Score</span>
+            </div>
+            <div class="kpi-value health-ok" id="kpi-health">100%</div>
+            <div class="kpi-bar"><div class="kpi-bar-fill" id="health-bar" style="width:100%"></div></div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label-row">
+              <svg class="kpi-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4M12 17h.01"/></svg>
+              <span class="kpi-label">Open Incidents</span>
+            </div>
+            <div class="kpi-value kpi-val-incidents" id="kpi-open">0</div>
+            <span class="kpi-sub" id="kpi-severity-breakdown">0 critical · 0 high · 0 medium</span>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label-row">
+              <svg class="kpi-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+              <span class="kpi-label">Baselines Loaded</span>
+            </div>
+            <div class="kpi-value kpi-val-baselines" id="kpi-baselines">0</div>
+            <span class="kpi-sub" id="kpi-baseline-names">Loading...</span>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label-row">
+              <svg class="kpi-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span class="kpi-label">Syslog Events Captured</span>
+            </div>
+            <div class="kpi-value kpi-val-syslog" id="kpi-syslog">0</div>
+            <span class="kpi-sub">Live UDP + Uploaded Logs</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Right Main Content Area (only this switches between pages) -->
+      <div class="main-stage">
+        <nav class="view-tabs" aria-label="Dashboard views">
+          <button class="view-tab active" data-view="overview">Topology</button>
+          <button class="view-tab" data-view="scenarios">Fault Scenarios</button>
+          <button class="view-tab" data-view="analyzer">Config Analyzer</button>
+          <button class="view-tab" data-view="incidents">Incidents &amp; Fixes <span class="tab-count" id="tab-open-count">0</span></button>
+          <button class="view-tab" data-view="logs">Syslog &amp; Subnets</button>
+        </nav>
+
+        <!-- VIEW 1: Overview (Topology) -->
+        <div class="view-panel active" id="view-overview">
+          <section class="card topology-card">
+            <div class="card-header">
+              <div>
+                <h2>Live Enterprise Topology</h2>
+                <p class="card-sub">Red/amber highlights indicate devices impacted by open faults</p>
+              </div>
+              <div class="topo-tools">
+                <div class="zoom-controls" aria-label="Topology zoom controls">
+                  <button class="btn btn-secondary btn-sm" id="zoom-out-btn" title="Zoom Out">−</button>
+                  <span class="zoom-level" id="zoom-level">100%</span>
+                  <button class="btn btn-secondary btn-sm" id="zoom-in-btn" title="Zoom In">+</button>
+                  <button class="btn btn-secondary btn-sm" id="zoom-reset-btn" title="Reset Zoom">Reset</button>
+                </div>
+                <div class="legend">
+                  <span class="legend-item"><i class="dot dot-ok"></i>Healthy</span>
+                  <span class="legend-item"><i class="dot dot-high"></i>High</span>
+                  <span class="legend-item"><i class="dot dot-critical"></i>Critical</span>
+                </div>
+              </div>
+            </div>
+            <div class="topology-wrap" id="topology-wrap">
+              <svg id="topology-svg" viewBox="0 0 1140 570" aria-label="Enterprise Network Topology"></svg>
+            </div>
+          </section>
+        </div>
+
+        <!-- VIEW 2: Fault Simulation Scenarios -->
+        <div class="view-panel" id="view-scenarios">
+          <section class="card panel-fill">
+            <div class="card-header">
+              <div>
+                <h2>Fault Simulation Scenarios</h2>
+                <p class="card-sub">14 clickable Incident Cards covering ACL, VLAN, OSPF, PPP/HDLC, DHCP, DNS, NAT, Port Security, SSH, and DR</p>
+              </div>
+              <div class="scenario-toolbar">
+                <input type="text" id="scenario-search" placeholder="Search incidents..." />
+                <div class="filter-tabs" id="scenario-severity-tabs">
+                  <button class="tab active" data-sev="">All (14)</button>
+                  <button class="tab" data-sev="critical">Critical</button>
+                  <button class="tab" data-sev="high">High</button>
+                  <button class="tab" data-sev="medium">Medium</button>
+                </div>
+              </div>
+            </div>
+            <div id="scenario-list" class="scenario-list scenario-grid"></div>
+          </section>
+        </div>
+
+        <!-- VIEW 3: Packet Tracer Config & Log Analyzer -->
+        <div class="view-panel" id="view-analyzer">
+          <section class="card">
+            <div class="card-header">
+              <div>
+                <h2>Cisco Packet Tracer Config &amp; Log Analyzer</h2>
+                <p class="card-sub">Paste <code>show running-config</code>, <code>show ip interface brief</code>, <code>show ip ospf neighbor</code>, <code>ping</code>, or Syslog output</p>
+              </div>
+              <div class="analyzer-controls">
+                <select id="baseline-select" title="Baseline config for drift comparison">
+                  <option value="">Auto-match baseline</option>
+                </select>
+                <label class="btn btn-secondary file-btn">
+                  Upload .cfg / .txt
+                  <input type="file" id="config-file-input" accept=".cfg,.txt,.log" hidden />
+                </label>
+                <button class="btn btn-primary" id="analyze-btn">Analyze Output</button>
+              </div>
+            </div>
+            <textarea id="analyzer-input" rows="12" placeholder="Paste Cisco Packet Tracer CLI output here...&#10;&#10;Example:&#10;hostname Branch-R4&#10;interface Serial0/0/0&#10; encapsulation hdlc&#10; no shutdown"></textarea>
+            <div id="analyzer-result" class="analyzer-result hidden"></div>
+          </section>
+        </div>
+
+        <!-- VIEW 4: Active Incidents & Automated Remediation -->
+        <div class="view-panel" id="view-incidents">
+          <section class="card">
+            <div class="card-header">
+              <div>
+                <h2>Detected Faults &amp; Automated Remediation</h2>
+                <p class="card-sub">Each incident includes evidence, Cisco IOS fix commands, and verification steps</p>
+              </div>
+              <div class="filter-tabs">
+                <button class="tab active" data-filter="open">Open</button>
+                <button class="tab" data-filter="resolved">Resolved</button>
+                <button class="tab" data-filter="">All</button>
+              </div>
+            </div>
+            <div id="incidents-list" class="incidents-list"></div>
+          </section>
+        </div>
+
+        <!-- VIEW 5: Live Syslog + Subnet Allocation Table -->
+        <div class="view-panel" id="view-logs">
+          <section class="bottom-grid">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Syslog Event Stream</h2>
+                  <p class="card-sub">Send test syslog or point routers to UDP port 5140</p>
+                </div>
+              </div>
+              <div class="syslog-test-row">
+                <input type="text" id="syslog-test-input" placeholder="%LINK-3-UPDOWN: Interface GigabitEthernet0/1, changed state to down" />
+                <button class="btn btn-secondary" id="syslog-send-btn">Send Event</button>
+              </div>
+              <div id="syslog-list" class="syslog-list"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Subnet &amp; Protocol Plan</h2>
+                  <p class="card-sub">Baseline addressing table used by the fault detector</p>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Segment</th>
+                      <th>Subnet</th>
+                      <th>Gateway</th>
+                      <th>Protocol</th>
+                      <th>Layer</th>
+                    </tr>
+                  </thead>
+                  <tbody id="subnet-table-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
