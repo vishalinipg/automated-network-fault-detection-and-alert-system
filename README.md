@@ -1,16 +1,20 @@
-# Automated Network Fault Detection and Alert System
+<div align="center">
 
-> Rule-based Cisco IOS fault analysis, alerting dashboard, and remediation command generator built for a Cisco Packet Tracer enterprise network topology.
+<h1>Automated Network Fault Detection and Alert System</h1>
 
-<p align="center">
+<p>Rule-based Cisco IOS fault analysis, alerting dashboard, and remediation command generator built for a Cisco Packet Tracer enterprise network topology.</p>
+
+<p>
   <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
   <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5" />
   <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white" alt="CSS3" />
   <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript" />
   <img src="https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white" alt="SQLite" />
   <img src="https://img.shields.io/badge/Cisco_Packet_Tracer-1BA0D7?style=for-the-badge&logo=cisco&logoColor=white" alt="Cisco Packet Tracer" />
-  <img src="https://img.shields.io/badge/Syslog-4B5563?style=for-the-badge&logo=logstash&logoColor=white" alt="Syslog" />
+  <img src="https://img.shields.io/badge/Syslog-4B5563?style=for-the-badge" alt="Syslog" />
 </p>
+
+</div>
 
 ---
 
